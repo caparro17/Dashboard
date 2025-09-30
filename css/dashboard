@@ -1,0 +1,404 @@
+<!--
+Projeto:
+Autor:
+Fontes:https://fontawesome.com/search
+
+
+
+
+
+
+
+
+
+
+
+-->
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="Painel controle Smart Home">
+    <meta name="keywords" content="IOT, Smart Home">
+    <meta name="author" content="Robson">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel - Smart Home</title>
+    <link href="css/bootstrap-5.3.7/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/css/bootstrap5-toggle.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/js/bootstrap5-toggle.ecmas.min.js"></script>
+    <script src="https://unpkg.com/mqtt@5.14.0/dist/mqtt.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="container">
+            <div class="row mt-2">
+                <h2 class="col-md-1">broker</h2>
+                <i id="broker" class="fa-solid fa-power-off fs-1 text-danger"></i>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-3 clima">
+                    <div id="cidade"></div>
+                    <div id="condicao">Condição: Buscando...</div>
+                </div>
+                <div class="col-md-9 bg-primary">
+                    <div class="row bg-danger">
+                        <!-- Card Sala -->
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Sala</div>
+                                        <i id="icon_lampada_sala" class="fas fa-lightbulb fs-1 text-warning"></i>
+                                        <div>
+                                            <input id="btn_sala" type="checkbox" checked data-toggle="toggle"
+                                                data-size="xs">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--FIM Card Sala -->
+                        <!-- Card -->
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Quarto</div>
+                                        <i class="fa fa-bed fs-1"></i>
+                                        <div>
+                                            <input type="checkbox" checked data-toggle="toggle" data-size="xs">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--FIM Card -->
+                        <!-- Card -->
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Cozinha</div>
+                                        <i class="fas fa-solid fa-mug-saucer fs-1"></i>
+                                        <div>
+                                            <input type="checkbox" checked data-toggle="toggle" data-size="xs">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--FIM Card -->
+                        <!-- Card -->
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Banheiro</div>
+                                        <i class="fa-solid fa-bath fs-1"></i>
+                                        <div>
+                                            <input type="checkbox" checked data-toggle="toggle" data-size="xs">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--FIM Card -->
+                        <!-- Card -->
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Jardim</div>
+                                        <i class="fa-solid fa-sun-plant-wilt fs-1"></i>
+                                        <div>
+                                            <input type="checkbox" checked data-toggle="toggle" data-size="xs">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--FIM Card Sala -->
+                        <!-- Card Sala -->
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Bonba_Agua</div>
+                                        <i id="icon_Bonba_Agua_sala"
+                                            class="fa-solid fa-faucet-drip fs-1 text-warning"></i>
+                                        <div>
+                                            <input id="btn_sala" type="checkbox" checked data-toggle="toggle"
+                                                data-size="xs">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+                    <div class="row bg-warning">
+                        <!-- Card Sala -->
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Temperatura</div>
+                                        <i id="icon_Temperatura_sala"
+                                            class="fas fa-temperature-full fs-1 text-warning"></i>
+                                        <div>
+                                            <div id="temperatura-casa">Buscando...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Nivel_Agua</div>
+                                        <i id="icon_Nivel_Agua_sala" class="fa-solid fa-droplet fs-1 text-warning"></i>
+                                        <div>
+                                            <div id="Agua"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Umidade</div>
+                                        <i id="icon_Nivel_Umidade_sala"
+                                            class="fa-solid fa-cloud-rain fs-1 text-warning"></i>
+                                        <div>
+                                            <div id="umidade">Buscando...</div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--FIM Card Sala -->
+
+
+
+
+
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">luminosidade</div>
+                                        <i id="icon_luminosidade_sala" class="fa-solid fa-sun fs-1 text-warning"></i>
+                                        <div>
+                                            <div id="luminosidade2">Buscando...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+                        <!--FIM Card Sala -->
+                        <!-- Card Sala -->
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">Nivel_Bateria</div>
+                                        <i id="icon_Nivel_bateria_sala"
+                                            class="fa-solid fa-battery-three-quarters fs-1 text-warning"></i>
+                                        <div>
+                                            <div id="Bateria">Buscando...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-2 mb-3 mb-sm-0">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="card-title">eficiencia</div>
+                                        <i id="icon_Nivel_eficiencia_sala"
+                                            class="fa-solid fa-bolt fs-1 text-warning"></i>
+                                        <div>
+                                            <div id="eficiencia"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <script src="js/bootstrap-5.3.7/bootstrap.bundle.min.js"></script>
+    <script src="js/clima.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn_sala = document.getElementById('btn_sala');
+            const temperatura_casa = document.getElementById('temperatura-casa');
+            const icon_lampada_sala = document.getElementById('icon_lampada_sala');
+            const icon_ventilador_sala = document.getElementById('icon_ventilador_sala');
+            const btn_Bateria_sala = document.getElementById('btn_Bateria_sala');
+            const btn_luminosidade_sala = document.getElementById('btn_luminosidade2_sala');
+            const Broker = document.getElementById('broker');
+
+            /* Conexão com o BROKER MQTT */
+
+            /* Conexão com o BROKER MQTT */
+
+
+
+            const broker = 'wss://broker.hivemq.com:8884/mqtt';
+            /* Inicia uma instância com o broker e salva no
+            objeto cliente */
+            const cliente = mqtt.connect(broker);
+            const sala = 'maquete/luz/sala';
+            const eficiencia = 'maquete/energia/eficiencia';
+            const bateria = 'maquete/energia/nivel_bateria';
+            const luminosidade = 'maquete/ambiente/luminosidade';
+            const temperatura = 'maquete/ambiente/temperatura';
+
+
+
+            /*Conecta ao Broker e inscreve nos tópicos*/
+            cliente.on('connect', () => {
+                console.log('Conectado ao BROKER');
+                Broker.className = 'fa-solid fa-power-off fs-1 text-success'
+                cliente.subscribe((sala), (err) => {
+                    if (!err) {
+                        console.log(`Conectado no tópico: ${sala}`);
+                    }
+
+                });
+                /* temperatura*/
+                cliente.subscribe((temperatura), (err) => {
+                    if (!err) {
+                        console.log(`Conectado no tópico: ${temperatura}`);
+                    }
+                });
+                /* temperatura*/
+
+            });
+            /* Verifica se existe mensagem no tópico inscrito */
+            cliente.on('message', (topicos, message) => {
+                const mensagem = message.toString();
+                /* sala */
+                if (topicos === 'maquete/luz/sala') {
+                    if (mensagem === 'off') {
+                        icon_lampada_sala.className = 'fas fa-lightbulb fs-1';
+                    }
+                    if (mensagem === 'on') {
+                        icon_lampada_sala.className = ' fas fa-lightbulb fs-1 text-warning';
+                    }
+                    /* fim sala */
+
+
+
+                }
+                //temperatura
+                if (topicos === temperatura) {
+                    if (mensagem === 'off') {
+                        icon_tenperatura_sala.className = `maquete/ambiente/temperatura`;
+
+                    }
+                    if (mensagem === 'on') {
+                        icon_teperatura_sala.className = `fas fa-temperature-full fs-1 text-warning`;
+
+                    }
+                }// fim temperatura
+
+
+
+
+
+
+
+
+            });
+
+
+            /* Verifica se existe mensagem no tópico inscrito */
+            cliente.on('message', (topicos, message) => {
+                const mensagem = message.toString();
+                if (topicos === 'maquete/energia/nivel_bateria') {
+                    if (mensagem === 'off') {
+                        icon_bateria_sala.className = 'fas fa-lightbulb fs-1';
+                    }
+                    if (mensagem === 'on') {
+                        icon_bateria_sala.className = ' fa-solid fa-battery-three-quarters fs-1 text-warning';
+                    }
+                }
+
+
+            });
+
+
+
+
+
+            // Monitora a mudança de estado do botão
+            btn_sala.bootstrapToggle();
+            // Quando tem mudança no botão executa a função 
+            btn_sala.onchange = () => {
+                console.log("oi");
+                btn_sala.checked ? post_sala('ligado') : post_sala('desligado');
+            }
+            function post_sala(estado) {
+                if (estado === 'desligado') {
+                    icon_lampada_sala.className = 'fas fa-lightbulb fs-1';
+                } else {
+                    icon_lampada_sala.className = ' fas fa-lightbulb fs-1 text-warning';
+                }
+            }
+
+            // Monitora a mudança de estado do botão
+            btn_ventilador_sala.bootstrapToggle();
+            // Quando tem mudança no botão executa a função 
+            btn_ventilador_sala.onchange = () => {
+                btn_ventilador_sala.checked ? post_ventilador_sala('ligado') : post_ventilador_sala('desligado');
+            }
+            function post_ventilador_sala(estado) {
+                if (estado === 'desligado') {
+                    icon_ventilador_sala.className = 'fa-solid fa-fan fs-1';
+                } else {
+                    icon_ventilador_sala.className = 'fa-solid fa-fan fa-spin fs-1';
+                }
+            }
+
+        })
+    </script>
+</body>
+
+</html>

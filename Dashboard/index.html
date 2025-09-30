@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="Painel controle Smart Home Aroma Elegante">
+    <meta name="keywords" content="IOT, Smart Home, Dashboard, Automação Residencial">
+    <meta name="author" content="Seu Nome">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Projeto IOT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/css/bootstrap5-toggle.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #D4AF37;
+            --dark-bg: #1a1a1a;
+            --card-bg: rgba(45, 45, 45, 0.85);
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('img/casa-inteligente-07-1024x683.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+        
+        .dashboard-container {
+            background-color: rgba(30, 30, 30, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        .header-bar {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .status-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-title {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+        
+        .device-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .sensor-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .room-section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        #broker {
+            transition: all 0.5s ease;
+        }
+        
+        .toggle-group {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .sensor-group {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .device-icon {
+                font-size: 1.5rem;
+            }
+            
+            .sensor-value {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container dashboard-container">
+        <!-- Cabeçalho com status de conexão -->
+        <div class="row align-items-center header-bar">
+            <div class="col-md-6">
+                <h1><i class="fas fa-home me-2" style="color: #D4AF37;"></i> Projeto Iot </h1>
+            </div>
+            <div class="col-md-6 text-end connection-status">
+                <span>Status do Broker:</span>
+                <i id="broker" class="fa-solid fa-power-off fs-4 text-danger"></i>
+            </div>
+        </div>
+        
+        <!-- Seção de Dispositivos por Ambiente -->
+        <div class="row room-section">
+            <div class="col-12">
+                <h3 class="section-title"><i class="fas fa-door-open me-2"></i>Dispositivos por Ambiente</h3>
+            </div>
+            
+            <!-- Sala -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Sala</div>
+                    <i id="icon_lampada_sala" class="device-icon fas fa-lightbulb"></i>
+                    <div class="toggle-group">
+                        <input id="btn_sala" type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quarto -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Quarto</div>
+                    <i class="device-icon fa fa-bed"></i>
+                    <div class="toggle-group">
+                        <input type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cozinha -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Cozinha</div>
+                    <i class="device-icon fas fa-mug-saucer"></i>
+                    <div class="toggle-group">
+                        <input type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Banheiro -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Banheiro</div>
+                    <i class="device-icon fa-solid fa-bath"></i>
+                    <div class="toggle-group">
+                        <input type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Jardim -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Jardim</div>
+                    <i class="device-icon fa-solid fa-sun-plant-wilt"></i>
+                    <div class="toggle-group">
+                        <input type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bomba de Água -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Bomba d'Água</div>
+                    <i id="icon_Bonba_Agua_sala" class="device-icon fa-solid fa-faucet-drip"></i>
+                    <div class="toggle-group">
+                        <input type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção de Sensores e Monitoramento -->
+        <div class="row room-section">
+            <div class="col-12">
+                <h3 class="section-title"><i class="fas fa-gauge-high me-2"></i>Monitoramento de Sensores</h3>
+            </div>
+            
+            <div class="sensor-group">
+                <div class="row">
+                    <!-- Temperatura -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Temperatura</div>
+                            <i class="device-icon fas fa-temperature-full"></i>
+                            <div class="sensor-value" id="temperatura-casa">23.5°C</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nível de Água -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Nível de Água</div>
+                            <i class="device-icon fa-solid fa-droplet"></i>
+                            <div class="sensor-value" id="Agua">78%</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Umidade -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Umidade</div>
+                            <i class="device-icon fa-solid fa-cloud-rain"></i>
+                            <div class="sensor-value" id="umidade">45%</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Luminosidade -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Luminosidade</div>
+                            <i class="device-icon fa-solid fa-sun"></i>
+                            <div class="sensor-value" id="luminosidade2">650 lux</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nível de Bateria -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Nível de Bateria</div>
+                            <i class="device-icon fa-solid fa-battery-three-quarters"></i>
+                            <div class="sensor-value" id="Bateria">87%</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Eficiência Energética -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Eficiência Energética</div>
+                            <i class="device-icon fa-solid fa-bolt"></i>
+                            <div class="sensor-value" id="eficiencia">92%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Informações de Clima Externo -->
+        <div class="row">
+            <div class="col-12">
+                <div class="status-card p-4">
+                    <h3 class="section-title"><i class="fas fa-cloud-sun me-2"></i>Clima Externo</h3>
+                    <div class="row">
+                        <div class="col-md-6" id="cidade">São Paulo, SP</div>
+                        <div class="col-md-6" id="condicao">Condição: Ensolarado</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/js/bootstrap5-toggle.ecmas.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Elementos da interface
+            const brokerStatus = document.getElementById('broker');
+            const btnSala = document.getElementById('btn_sala');
+            const iconLampadaSala = document.getElementById('icon_lampada_sala');
+        
+            // Configuração MQTT
+            const brokerUrl = 'wss://broker.hivemq.com:8884/mqtt';
+            const client = mqtt.connect(brokerUrl);
+            
+            // Tópicos
+            const topics = {
+                sala: 'maquete/luz/sala',
+                temperatura: 'maquete/ambiente/temperatura',
+                bateria: 'maquete/energia/nivel_bateria',
+                luminosidade: 'maquete/ambiente/luminosidade',
+                eficiencia: 'maquete/energia/eficiencia'
+            };
+
+            cliente.on('message',(topicos,message)=> {
+                const message = message.toString();
+                if (topicos=== sala) {
+                    if (mensagem === 'off'){
+                        iconLampadaSala.className = 'device-icon fas fa-lightbulb';
+                    }
+                    if (mensagem === 'on') {
+                        iconLampadaSala.className = 'device-icon fas fa-lightbulb text-warning';
+                    }
+                }
+            })
+
+
+
+
+
+
+
+
+            
+            // Conexão com o broker
+            client.on('connect', () => {
+                console.log('Conectado ao broker MQTT');
+                brokerStatus.className = 'fa-solid fa-power-off fs-4 text-success';
+            
+                // Inscrever nos tópicos
+                Object.values(topics).forEach(topic => {
+                    client.subscribe(topic, (err) => {
+                        if (!err) {
+                            console.log(`Inscrito no tópico: ${topic}`);
+                        }
+                    });
+                });
+                 bt
+                 
+                 btnSala.bootstrapToggle();
+            btnSala.onchange = () => {
+                btnSala.checked ? post_sala('Ligado') : post_sala('Desligado');
+            }
+            function post_sala(estado) {
+                if (estado === 'Desligado') {
+                    iconLampadaSala.className = 'device-icon fas fa-lightbulb';
+                }
+                else {
+                  iconLampadaSala.className = 'device-icon fas fa-lightbulb text-warning';
+                }
+            }
+        })});
+          
+         
+    </script>
+</body>
+</html>

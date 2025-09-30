@@ -1,0 +1,145 @@
+
+body {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url('img/casa-inteligente-07-1024x683.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+
+
+:root {
+    --primary-color: #D4AF37;
+    --dark-bg: #1a1a1a;
+    --card-bg: rgba(45, 45, 45, 0.85);
+}
+
+
+.dashboard-container {
+    background-color: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+    margin-bottom: 20px;
+}
+
+.header-bar {
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.status-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card-title {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+.device-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.sensor-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.room-section {
+    margin-bottom: 25px;
+}
+
+.section-title {
+    color: var(--primary-color);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#broker {
+    transition: all 0.5s ease;
+}
+
+.toggle-group {
+    display: flex;
+    justify-content: center;
+}
+
+.sensor-group {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+@media (max-width: 768px) {
+    .device-icon {
+        font-size: 1.5rem;
+    }
+
+    .sensor-value {
+        font-size: 1.2rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.clima {
+    min-height: 300px;
+    /* Altura minima */
+}
+
+.card {
+    min-height: 150px;
+    align-items: center !important;
+}

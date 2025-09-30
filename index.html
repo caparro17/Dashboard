@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="Painel controle Smart Home Aroma Elegante">
+    <meta name="keywords" content="IOT, Smart Home, Dashboard, Automação Residencial">
+    <meta name="author" content="Seu Nome">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Projeto IOT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/css/bootstrap5-toggle.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container dashboard-container">
+        <!-- Cabeçalho com status de conexão -->
+        <div class="row align-items-center header-bar">
+            <div class="col-md-6">
+                <h1><i class="fas fa-home me-2" style="color: #D4AF37;"></i> Projeto Iot </h1>
+            </div>
+            <div class="col-md-6 text-end connection-status">
+                <span>Status do Broker:</span>
+                <i id="broker" class="fa-solid fa-power-off fs-4 text-danger"></i>
+            </div>
+        </div>
+
+        <!-- Seção de Dispositivos por Ambiente -->
+        <div class="row room-section">
+            <div class="col-12">
+                <h3 class="section-title"><i class="fas fa-door-open me-2"></i>Dispositivos por Ambiente</h3>
+            </div>
+
+            <!-- Sala -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title ">Sala</div>
+                    <i id="icon_lampada_sala" class="fa-solid fa-lightbulb fs-1"></i>
+                    <div class="toggle-group" style="margin-top: 10px;">
+                        <!-- FAZER O STYLE UMA CLASSE CSS E APLICAR NO CLASS-->
+                        <input id="btn_sala" type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- device-icon fa fa-bed -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Quarto</div>
+                    <i id="icon_quarto_sala" class="fa-solid fa-bed fs-1"></i>
+                    <div class="toggle-group" style="margin-top: 10px;">
+                        <input id="btn_quarto" type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cozinha -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Cozinha</div>
+                    <i id="icon_cozinha_sala" class="fa-solid fas fa-mug-saucer fs-1"></i>
+                    <div class="toggle-group" style="margin-top: 10px;">
+                        <input id="btn_cozinha" type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banheiro -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Banheiro</div>
+                    <i id="icon_banheiro_sala" class="fa-solid fa-bath fs-1"></i>
+                    <div class="toggle-group" style="margin-top: 10px;">
+                        <input id="btn_banheiro" type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jardim -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">jardim</div>
+                    <i id="icon_jardim_sala" class="fa-solid fa-sun-plant-wilt fs-1"></i>
+                    <div class="toggle-group" style="margin-top: 10px;">
+                        <input id="btn_jardim" type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bomba de Água -->
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="status-card p-3 text-center">
+                    <div class="card-title">Bomba d'Água</div>
+                    <i id="icon_bomba_agua" class="fa-solid fa-faucet-drip fs-1"></i>
+                    <div class="toggle-group" style="margin-top: 10px;">
+                        <input id="btn_bomba_agua" type="checkbox" checked data-toggle="toggle" data-size="sm">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Sensores e Monitoramento -->
+        <div class="row room-section">
+            <div class="col-12">
+                <h3 class="section-title"><i class="fas fa-gauge-high me-2"></i>Monitoramento de Sensores</h3>
+            </div>
+
+            <div class="sensor-group">
+                <div class="row">
+                    <!-- Temperatura -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Temperatura</div>
+                            <i class="device-icon fas fa-temperature-full"></i>
+                            <div class="sensor-value" id="temperatura-casa">23.5°C</div>
+                        </div>
+                    </div>
+
+                    <!-- Nível de Água -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Nível de Água</div>
+                            <i class="device-icon fa-solid fa-droplet"></i>
+                            <div class="sensor-value" id="Agua">78%</div>
+                        </div>
+                    </div>
+
+                    <!-- Umidade -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Umidade</div>
+                            <i class="device-icon fa-solid fa-cloud-rain"></i>
+                            <div class="sensor-value" id="umidade">45%</div>
+                        </div>
+                    </div>
+
+                    <!-- Luminosidade -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Luminosidade</div>
+                            <i class="device-icon fa-solid fa-sun"></i>
+                            <div class="sensor-value" id="luminosidade2">650 lux</div>
+                        </div>
+                    </div>
+
+                    <!-- Nível de Bateria -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Nível de Bateria</div>
+                            <i class="device-icon fa-solid fa-battery-three-quarters"></i>
+                            <div class="sensor-value" id="Bateria">87%</div>
+                        </div>
+                    </div>
+
+                    <!-- Eficiência Energética -->
+                    <div class="col-md-4 col-sm-6 mb-3">
+                        <div class="status-card p-3 text-center">
+                            <div class="card-title">Eficiência Energética</div>
+                            <i class="device-icon fa-solid fa-bolt"></i>
+                            <div class="sensor-value" id="eficiencia">92%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informações de Clima Externo -->
+        <div class="row">
+            <div class="col-12">
+                <div class="status-card p-4">
+                    <h3 class="section-title"><i class="fas fa-cloud-sun me-2"></i>Clima Externo</h3>
+                    <div class="row">
+                        <div class="col-md-6" id="cidade">São Paulo, SP</div>
+                        <div class="col-md-6" id="condicao">Condição: Ensolarado</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/js/bootstrap5-toggle.ecmas.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Elementos da interface
+            const brokerStatus = document.getElementById('broker');
+            const btn_sala = document.getElementById('btn_sala');
+            const btn_quarto = document.getElementById('btn_quarto');
+            const icon_lampada_sala = document.getElementById('icon_lampada_sala');
+            const icon_quarto = document.getElementById('icon_quarto_sala');
+            const btn_cozinha = document.getElementById('btn_cozinha');
+            const icon_cozinha = document.getElementById('icon_cozinha_sala');
+            const btn_banheiro = document.getElementById('btn_banheiro');
+            const icon_banheiro = document.getElementById('icon_banheiro_sala');
+            const btn_jardim = document.getElementById('btn_jardim');
+            const icon_jardim = document.getElementById('icon_jardim_sala');
+            const btn_bomba_agua = document.getElementById('btn_bomba_agua');
+            const icon_bomba_agua = document.getElementById('icon_bomba_agua');
+
+
+
+            // Configuração MQTT
+            const brokerUrl = 'wss://broker.hivemq.com:8884/mqtt';
+            const client = mqtt.connect(brokerUrl);
+
+            // Tópicos
+            const topics = {
+                sala: 'maquete/luz/sala',
+                temperatura: 'maquete/ambiente/temperatura',
+                bateria: 'maquete/energia/nivel_bateria',
+                luminosidade: 'maquete/ambiente/luminosidade',
+                eficiencia: 'maquete/energia/eficiencia',
+                quarto: 'maquete/luz/quarto',
+                cozinha: 'maquete/luz/cozinha',
+                banheiro: 'maquete/luz/banheiro',
+                jardim: 'maquete/luz/jardim',
+                bomba_agua: 'maquete/sistema/bomba_agua'
+            };
+
+            // Conexão com o broker
+            client.on('connect', () => {
+                console.log('Conectado ao broker MQTT');
+                brokerStatus.className = 'fa-solid fa-power-off fs-4 text-success';
+                // Inscrever nos tópicos
+                Object.values(topics).forEach(topic => {
+                    client.subscribe(topic, (err) => {
+                        if (!err) {
+                            console.log(`Inscrito no tópico: ${topic}`);
+                        }
+                    });
+                });
+
+                // Setup buttons
+                btn_sala.bootstrapToggle();
+                btn_sala.onchange = () => {
+                    btn_sala.checked ? post_sala('ligado') : post_sala('desligado');
+                };
+
+                btn_quarto.bootstrapToggle();
+                btn_quarto.onchange = () => {
+                    btn_quarto.checked ? post_quarto('ligado') : post_quarto('desligado');
+                };
+
+                btn_cozinha.bootstrapToggle();
+                btn_cozinha.onchange = () => {
+                    btn_cozinha.checked ? post_cozinha('ligado') : post_cozinha('desligado');
+                };
+
+                btn_banheiro.bootstrapToggle();
+                btn_banheiro.onchange = () => {
+                    btn_banheiro.checked ? post_banheiro('ligado') : post_banheiro('desligado');
+                };
+
+
+
+                btn_jardim.bootstrapToggle();
+                btn_jardim.onchange = () => {
+                    btn_jardim.checked ? post_jardim('ligado') : post_jardim('desligado');
+                };
+
+
+
+                btn_bomba_agua.bootstrapToggle();
+                btn_bomba_agua.onchange = () => {
+                    btn_bomba_agua.checked ? post_bomba_agua('ligado') : post_bomba_agua('desligado');
+                };
+
+
+
+
+            });
+
+            client.on('message', (topico, message) => {
+                const mensagem = message.toString();
+                if (topico === topics.sala) {
+                    if (mensagem === 'off') {
+                        icon_lampada_sala.className = 'fa-solid fa-lightbulb fs-1';
+                        btn_sala.bootstrapToggle('off');
+                    }
+                    if (mensagem === 'on') {
+                        icon_lampada_sala.className = 'fa-solid fa-lightbulb text-warning fs-1';
+                        btn_sala.bootstrapToggle('on');
+                    }
+                }
+
+                if (topico === topics.quarto) {
+                    if (mensagem === 'off') {
+                        icon_quarto.className = 'fa-solid fa-bed fs-1';
+                        btn_quarto.bootstrapToggle('off');
+                    }
+                    if (mensagem === 'on') {
+                        icon_quarto.className = 'fa-solid fa-bed fs-1 text-warning';
+                        btn_quarto.bootstrapToggle('on');
+                    }
+                }
+
+
+
+                if (topico === topics.quarto) {
+                    if (mensagem === 'off') {
+                        icon_quarto.className = 'fa-solid fa-bed fs-1';
+                        btn_quarto.bootstrapToggle('off');
+                    }
+                    if (mensagem === 'on') {
+                        icon_quarto.className = 'fa-solid fa-bed fs-1 text-warning';
+                        btn_quarto.bootstrapToggle('on');
+                    }
+
+
+
+
+                } if (topico === topics.cozinha) {
+                    if (mensagem === 'off') {
+                        icon_cozinha.className = 'fa-solid fas fa-mug-saucer fs-1';
+                        btn_cozinha.bootstrapToggle('off');
+                    }
+                    if (mensagem === 'on') {
+                        icon_cozinha.className = 'fa-solid fas fa-mug-saucer fs-1 text-warning';
+                        btn_cozinha.bootstrapToggle('on');
+                    }
+                }
+
+
+                if (topico === topics.banheiro) {
+                    if (mensagem === 'off') {
+                        icon_banheiro.className = 'fa-solid fa-bath fs-1';
+                        btn_banheiro.bootstrapToggle('off');
+                    }
+                    if (mensagem === 'on') {
+                        icon_banheiro.className = 'fa-solid fa-bath fs-1 text-warning';
+                        btn_banheiro.bootstrapToggle('on');
+                    }
+                }
+
+
+
+                if (topico === topics.jardim) {
+                    if (mensagem === 'off') {
+                        icon_jardim.className = 'fa-solid fa-sun-plant-wilt fs-1';
+                        btn_jardim.bootstrapToggle('off');
+                    }
+                    if (mensagem === 'on') {
+                        icon_banheiro.className = 'fa-solid fa-sun-plant-wilt fs-1 text-warning';
+                        btn_jardim.bootstrapToggle('on');
+                    }
+                }
+
+                if (topico === topics.bomba_agua) {
+                    if (mensagem === 'off') {
+                        icon_bomba_agua.className = 'fa-solid fa-faucet-drip fs-1';
+                        btn_bomba_agua.bootstrapToggle('off');
+                    }
+                    if (mensagem === 'on') {
+                        icon_bomba_agua.className = 'fa-solid fa-faucet-drip  fs-1 text-warning';
+                        btn_bomba_agua.bootstrapToggle('on');
+                    }
+                }
+
+
+
+
+
+
+
+            });
+
+            function post_sala(estado) {
+                if (estado === 'desligado') {
+                    icon_lampada_sala.className = 'fa-solid fa-lightbulb fs-1';
+                }
+                if (estado === 'ligado') {
+                    icon_lampada_sala.className = 'fa-solid fa-lightbulb text-warning fs-1';
+                }
+            }
+
+            function post_quarto(estado) {
+                if (estado === 'desligado') {
+                    icon_quarto.className = "fa-solid fa-bed fs-1 ";
+                }
+                if (estado === 'ligado') {
+                    icon_quarto.className = "fa-solid fa-bed fs-1 text-warning";
+                }
+            }
+
+
+
+
+
+            function post_cozinha(estado) {
+                if (estado === 'desligado') {
+                    icon_cozinha.className = "fa-solid fas fa-mug-saucer fs-1 ";
+                }
+                if (estado === 'ligado') {
+                    icon_cozinha.className = "fa-solid fas fa-mug-saucer fs-1 text-warning";
+                }
+            }
+
+
+            function post_banheiro(estado) {
+                if (estado === 'desligado') {
+                    icon_banheiro.className = "fa-solid fa-bath fs-1 ";
+                }
+                if (estado === 'ligado') {
+                    icon_banheiro.className = "fa-solid fa-bath fs-1 text-warning";
+                }
+            }
+
+
+            function post_jardim(estado) {
+                if (estado === 'desligado') {
+                    icon_jardim.className = "fa-solid fa-sun-plant-wilt fs-1 ";
+                }
+                if (estado === 'ligado') {
+                    icon_jardim.className = "fa-solid fa-sun-plant-wilt fs-1 text-warning";
+                }
+            }
+
+            function post_bomba_agua(estado) {
+                if (estado === 'desligado') {
+                    icon_bomba_agua.className = "fa-solid fa-faucet-drip fs-1 ";
+                    bootstrapToggle('on')
+                }
+                if (estado === 'ligado') {
+                    icon_bomba_agua.className = "fa-solid fa-faucet-drip fs-1 text-warning";
+
+                }
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        });
+    </script>
+</body>
+
+</html>

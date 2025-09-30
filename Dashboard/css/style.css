@@ -1,0 +1,8 @@
+.clima{
+    min-height: 300px; /* Altura minima */
+}
+
+ .card {
+        min-height: 150px;
+        align-items: center !important;
+    }
