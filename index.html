@@ -67,13 +67,13 @@
                 </div>
             </div>
 
-            <!-- Banheiro -->
+            <!-- Passarela -->
             <div class="col-md-4 col-sm-6 mb-4">
                 <div class="status-card p-3 text-center">
-                    <div class="card-title">Banheiro</div>
-                    <i id="icon_banheiro_sala" class="fa-solid fa-bath fs-1"></i>
+                    <div class="card-title">Passarela</div>
+                    <i id="icon_Passarela_sala" class="fa-solid fa-bath fs-1"></i>
                     <div class="toggle-group" style="margin-top: 10px;">
-                        <input id="btn_banheiro" type="checkbox" checked data-toggle="toggle" data-size="sm">
+                        <input id="btn_Passarela" type="checkbox" checked data-toggle="toggle" data-size="sm">
                     </div>
                 </div>
             </div>
@@ -194,8 +194,8 @@
             const icon_quarto = document.getElementById('icon_quarto_sala');
             const btn_cozinha = document.getElementById('btn_cozinha');
             const icon_cozinha = document.getElementById('icon_cozinha_sala');
-            const btn_banheiro = document.getElementById('btn_banheiro');
-            const icon_banheiro = document.getElementById('icon_banheiro_sala');
+            const btn_Passarela = document.getElementById('btn_Passarela');
+            const icon_Passarela = document.getElementById('icon_Passarela_sala');
             const btn_jardim = document.getElementById('btn_jardim');
             const icon_jardim = document.getElementById('icon_jardim_sala');
             const btn_bomba_agua = document.getElementById('btn_bomba_agua');
@@ -209,16 +209,16 @@
 
             // Tópicos
             const topics = {
-                sala: 'maquete/luz/sala',
-                temperatura: 'maquete/ambiente/temperatura',
-                bateria: 'maquete/energia/nivel_bateria',
-                luminosidade: 'maquete/ambiente/luminosidade',
-                eficiencia: 'maquete/energia/eficiencia',
-                quarto: 'maquete/luz/quarto',
-                cozinha: 'maquete/luz/cozinha',
-                banheiro: 'maquete/luz/banheiro',
-                jardim: 'maquete/luz/jardim',
-                bomba_agua: 'maquete/sistema/bomba_agua'
+                sala: 'smartHouse/maquete/luz/sala',
+                temperatura: 'smartHouse/maquete/ambiente/temperatura',
+                bateria: 'smartHouse/maquete/energia/nivel_bateria',
+                luminosidade: 'smartHouse/maquete/ambiente/luminosidade',
+                eficiencia: 'smartHouse/maquete/energia/eficiencia',
+                quarto: 'smartHouse/maquete/luz/quarto',
+                cozinha: 'smartHouse/maquete/luz/cozinha',
+                Passarela: 'smartHouse/maquete/luz/Passarela',
+                jardim: 'smartHouse/maquete/luz/jardim',
+                bomba_agua: 'smartHouse/maquete/sistema/bomba_agua'
             };
 
             // Conexão com o broker
@@ -250,27 +250,20 @@
                     btn_cozinha.checked ? post_cozinha('ligado') : post_cozinha('desligado');
                 };
 
-                btn_banheiro.bootstrapToggle();
-                btn_banheiro.onchange = () => {
-                    btn_banheiro.checked ? post_banheiro('ligado') : post_banheiro('desligado');
+                btn_Passarela.bootstrapToggle();
+                btn_Passarela.onchange = () => {
+                    btn_Passarela.checked ? post_Passarela('ligado') : post_Passarela('desligado');
                 };
-
-
 
                 btn_jardim.bootstrapToggle();
                 btn_jardim.onchange = () => {
                     btn_jardim.checked ? post_jardim('ligado') : post_jardim('desligado');
                 };
 
-
-
                 btn_bomba_agua.bootstrapToggle();
                 btn_bomba_agua.onchange = () => {
                     btn_bomba_agua.checked ? post_bomba_agua('ligado') : post_bomba_agua('desligado');
                 };
-
-
-
 
             });
 
@@ -298,8 +291,6 @@
                     }
                 }
 
-
-
                 if (topico === topics.quarto) {
                     if (mensagem === 'off') {
                         icon_quarto.className = 'fa-solid fa-bed fs-1';
@@ -309,9 +300,6 @@
                         icon_quarto.className = 'fa-solid fa-bed fs-1 text-warning';
                         btn_quarto.bootstrapToggle('on');
                     }
-
-
-
 
                 } if (topico === topics.cozinha) {
                     if (mensagem === 'off') {
@@ -324,19 +312,16 @@
                     }
                 }
 
-
-                if (topico === topics.banheiro) {
+                if (topico === topics.Passarela) {
                     if (mensagem === 'off') {
-                        icon_banheiro.className = 'fa-solid fa-bath fs-1';
-                        btn_banheiro.bootstrapToggle('off');
+                        icon_Passarela.className = 'fa-solid fa-bath fs-1';
+                        btn_Passarela.bootstrapToggle('off');
                     }
                     if (mensagem === 'on') {
-                        icon_banheiro.className = 'fa-solid fa-bath fs-1 text-warning';
-                        btn_banheiro.bootstrapToggle('on');
+                        icon_Passarela.className = 'fa-solid fa-bath fs-1 text-warning';
+                        btn_Passarela.bootstrapToggle('on');
                     }
                 }
-
-
 
                 if (topico === topics.jardim) {
                     if (mensagem === 'off') {
@@ -344,7 +329,7 @@
                         btn_jardim.bootstrapToggle('off');
                     }
                     if (mensagem === 'on') {
-                        icon_banheiro.className = 'fa-solid fa-sun-plant-wilt fs-1 text-warning';
+                        icon_Passarela.className = 'fa-solid fa-sun-plant-wilt fs-1 text-warning';
                         btn_jardim.bootstrapToggle('on');
                     }
                 }
@@ -359,63 +344,60 @@
                         btn_bomba_agua.bootstrapToggle('on');
                     }
                 }
-
-
-
-
-
-
-
             });
 
             function post_sala(estado) {
                 if (estado === 'desligado') {
                     icon_lampada_sala.className = 'fa-solid fa-lightbulb fs-1';
+                    cliente.publish(sala, 'off');
                 }
                 if (estado === 'ligado') {
                     icon_lampada_sala.className = 'fa-solid fa-lightbulb text-warning fs-1';
+                    cliente.publish(sala, 'on');
                 }
             }
 
             function post_quarto(estado) {
                 if (estado === 'desligado') {
                     icon_quarto.className = "fa-solid fa-bed fs-1 ";
+                    cliente.publish(quarto, 'off')
                 }
                 if (estado === 'ligado') {
                     icon_quarto.className = "fa-solid fa-bed fs-1 text-warning";
+                    cliente.publish(quarto, 'on')
                 }
             }
-
-
-
-
 
             function post_cozinha(estado) {
                 if (estado === 'desligado') {
                     icon_cozinha.className = "fa-solid fas fa-mug-saucer fs-1 ";
+                    cliente.publish(cozinha, 'off')
                 }
                 if (estado === 'ligado') {
                     icon_cozinha.className = "fa-solid fas fa-mug-saucer fs-1 text-warning";
+                    cliente.publish(cozinha, 'on')
                 }
             }
 
-
-            function post_banheiro(estado) {
+            function post_Passarela(estado) {
                 if (estado === 'desligado') {
-                    icon_banheiro.className = "fa-solid fa-bath fs-1 ";
+                    icon_Passarela.className = "fa-solid fa-bath fs-1 ";
+                    cliente.publish(Passarela, 'off')
                 }
                 if (estado === 'ligado') {
-                    icon_banheiro.className = "fa-solid fa-bath fs-1 text-warning";
+                    icon_Passarela.className = "fa-solid fa-bath fs-1 text-warning";
+                    cliente.publish(Passarela, 'on')
                 }
             }
-
 
             function post_jardim(estado) {
                 if (estado === 'desligado') {
                     icon_jardim.className = "fa-solid fa-sun-plant-wilt fs-1 ";
+                    cliente.publish(jardim, 'off')
                 }
                 if (estado === 'ligado') {
                     icon_jardim.className = "fa-solid fa-sun-plant-wilt fs-1 text-warning";
+                    cliente.publish(jardim, 'on')
                 }
             }
 
@@ -423,43 +405,14 @@
                 if (estado === 'desligado') {
                     icon_bomba_agua.className = "fa-solid fa-faucet-drip fs-1 ";
                     bootstrapToggle('on')
+                    cliente.publish(bomba_agua, 'off')
                 }
                 if (estado === 'ligado') {
                     icon_bomba_agua.className = "fa-solid fa-faucet-drip fs-1 text-warning";
+                    cliente.publish(bomba_agua, 'on')
 
                 }
             }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         });
     </script>
 </body>
